@@ -8,12 +8,12 @@ export default function ProtectedRoute({
   redirectPath = "/",
   children,
 }: {
-  permissions: Record<string, string[]>;
+  permissions?: Record<string, string[]>;
   redirectPath?: string;
   children: JSX.Element;
 }) {
   const session = authClient.useSession();
-  const { hasAccess, isLoading } = useHasPermission(permissions);
+  const { hasAccess, isLoading } = useHasPermission(permissions ?? {});
 
   if (session?.data?.user) return <Navigate to="/" />;
   if (isLoading) return null; // or show a spinner
